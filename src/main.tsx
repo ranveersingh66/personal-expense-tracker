@@ -248,6 +248,7 @@ function App() {
       t.occurred_on.startsWith(month),
     ),
     stats = totals(selected),
+    balance = totals(data.transactions).savings,
     expenseCategories = data!.categories.filter((c) => c.kind === "expense"),
     budget = data.budgets.find((b) => b.month === month && !b.category_id),
     remaining = budget ? budget.amount_paise - stats.expense : null;
@@ -692,21 +693,28 @@ function App() {
             <>
               <div className="metrics">
                 {[
-                  ["Monthly income", stats.income, "positive"],
-                  ["Monthly expenses", stats.expense, "negative"],
-                  ["Monthly surplus", stats.savings, ""],
-                  ["Monthly budget", budget?.amount_paise, ""],
-                ].map(([label, value, cls]) => (
+                  ["Monthly income", stats.income, "positive", month],
+                  ["Monthly expenses", stats.expense, "negative", month],
+                  [
+                    "Total money left",
+                    balance,
+                    balance < 0 ? "negative" : "positive",
+                    "All time",
+                  ],
+                  ["Monthly budget", budget?.amount_paise, "", month],
+                  [
+                    "Monthly surplus",
+                    stats.savings,
+                    "",
+                    "Income less expenses",
+                  ],
+                ].map(([label, value, cls, period]) => (
                   <article className="card metric" key={label}>
                     <span>{label}</span>
                     <h2 className={String(cls)}>
                       {value == null ? "Not set" : money(Number(value))}
                     </h2>
-                    <small>
-                      {label === "Monthly surplus"
-                        ? "Income less expenses"
-                        : month}
-                    </small>
+                    <small>{period}</small>
                   </article>
                 ))}
               </div>
