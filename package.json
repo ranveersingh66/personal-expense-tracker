@@ -13,6 +13,8 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@supabase/supabase-js": "^2.89.0",
     "@tailwindcss/vite": "^4.1.0",
     "lucide-react": "^0.555.0",
@@ -24,6 +26,7 @@
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.65.1",
